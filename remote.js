@@ -14,6 +14,7 @@ window.LCRemote=(()=>{
   async function login(email,password){clear();let s=await send('/auth/v1/token?grant_type=password',{email,password});mode='admin';session={...s,expires_at:s.expires_at||Math.floor(Date.now()/1000)+Number(s.expires_in||3600)};try{let r=await read();if(r.role!=='admin')throw Error('Tài khoản này không có quyền Admin.');remember();return r}catch(e){clear();throw e}}
   async function join(code){clear();mode='guest';roomCode=code.trim();try{let r=await read();if(r.role!=='guest')throw Error('Mã phòng không hợp lệ.');remember();return r}catch(e){clear();throw e}}
   async function write(version,state){return rpc('lc_write',{p_room_code:mode==='guest'?roomCode:null,p_version:version,p_state:state})}
-  async function rotate(){return rpc('lc_rotate',{})}
-  return {configured,mode:()=>mode,read,write,login,join,clear,rotate};
+  async function setCode(code,version){if(mode!=='admin')throw Error('Chỉ Admin được chỉnh sửa mã phòng.');return rpc('lc_set_room_code',{p_code:code,p_version:version})}
+  return {configured,mode:()=>mode,read,write,login,join,clear,setCode};
 })();
+
