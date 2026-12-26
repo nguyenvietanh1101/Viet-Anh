@@ -1,2 +1,4 @@
-// Only the URL and public publishable/anon key. NEVER put a secret/service_role key here.
-window.LC_CONFIG = {url:"",key:""};
+window.LC_CONFIG = {
+  url: "https://ipwzwzhcifgbphyircyq.supabase.co",
+  key: "sb_publishable_zIe7USs-uGGE0xe79yAWOw_KAOZoN3H"
+};
