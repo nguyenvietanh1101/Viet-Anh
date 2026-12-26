@@ -19,3 +19,14 @@ body{color:var(--ink);background-color:#87CEEB;background-image:radial-gradient(
 input,select,textarea{color-scheme:only light;color:#133C56;background-color:#F8FDFF}
 .toolbar:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 body.custom-background .glass{--glass:rgba(250,254,255,.84)}
+
+/* Full-bleed player photo cards; unchanged Sky Blue cards without photos. */
+.scorecard.has-photo{isolation:isolate;background:#9DCEE4;border:1px solid rgba(255,255,255,.95);min-height:160px;box-shadow:0 8px 25px rgba(31,104,145,.19)}
+.scorecard.has-photo.featured{min-height:210px}
+.scorecard.has-photo>.card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:0;pointer-events:none}
+.scorecard.has-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,35,51,.52) 0%,rgba(8,35,51,.14) 30%,rgba(8,35,51,.32) 62%,rgba(8,35,51,.78) 100%)}
+.scorecard.has-photo>:not(.card-photo){position:relative;z-index:2;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.85),0 0 15px rgba(0,0,0,.36)}
+.scorecard.has-photo .rank{background:rgba(14,57,81,.45);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:20px;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.scorecard.has-photo .score-name .name{text-align:center;color:#fff}
+.scorecard.has-photo .positive{color:#C2FFDF}.scorecard.has-photo .negative{color:#FFD1DC}.scorecard.has-photo .neutral,.scorecard.has-photo small{color:#fff}
+
