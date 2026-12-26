@@ -30,3 +30,134 @@ body.custom-background .glass{--glass:rgba(250,254,255,.84)}
 .scorecard.has-photo .score-name .name{text-align:center;color:#fff}
 .scorecard.has-photo .positive{color:#C2FFDF}.scorecard.has-photo .negative{color:#FFD1DC}.scorecard.has-photo .neutral,.scorecard.has-photo small{color:#fff}
 
+
+/* v2.7: Sky Blue Liquid Glass, light appearance. */
+:root{
+ color-scheme:only light;
+ color:#123A52;
+ --ink:#123A52;
+ --muted:#315C75;
+ --glass:rgba(240,252,255,.42);
+ --blue:#126E9F;
+ --glass-rim:rgba(255,255,255,.83);
+ --glass-shadow:0 13px 30px rgba(17,97,143,.15),0 2px 5px rgba(22,108,155,.09);
+ --glass-light:inset 0 2px 2px rgba(255,255,255,.88),inset 1px 0 2px rgba(255,255,255,.55),inset 0 -2px 5px rgba(31,120,172,.12);
+ background-color:#91D5F5;
+}
+body{
+ isolation:isolate;
+ background:none;
+ background-color:transparent;
+ color:var(--ink);
+}
+body:not(.custom-background)::before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 8% 4%,rgba(255,255,255,.97),transparent 36%),
+  radial-gradient(ellipse at 94% 17%,rgba(71,174,234,.76),transparent 43%),
+  radial-gradient(ellipse at 10% 53%,rgba(107,205,248,.95),transparent 46%),
+  radial-gradient(ellipse at 95% 66%,rgba(237,251,255,.98),transparent 41%),
+  radial-gradient(ellipse at 24% 95%,rgba(54,168,230,.58),transparent 43%),
+  linear-gradient(155deg,#BDEEFF 0%,#8DD3F4 42%,#D7F6FF 100%);
+ background-repeat:no-repeat;
+}
+body.custom-background::before{
+ background-image:linear-gradient(145deg,rgba(221,247,255,.43),rgba(185,230,253,.32)),var(--room-background);
+}
+.glass,body.custom-background .glass{
+ --glass:rgba(239,252,255,.48);
+ background:linear-gradient(145deg,rgba(255,255,255,.60),rgba(238,251,255,.34) 42%,rgba(224,246,255,.51));
+ border:1px solid var(--glass-rim);
+ border-radius:26px;
+ box-shadow:var(--glass-shadow),var(--glass-light);
+ -webkit-backdrop-filter:blur(17px) saturate(145%);
+ backdrop-filter:blur(17px) saturate(145%);
+}
+.wrap>header>div:first-child{min-width:0}
+.hero .logo{
+ background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(205,240,255,.55) 55%,rgba(76,176,231,.36));
+ border:1px solid #F5FDFF;
+ box-shadow:var(--glass-shadow),var(--glass-light);
+ color:#147EAD;
+}
+.statbar{gap:10px}
+.stat.glass{
+ background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(214,243,255,.40));
+ border-radius:21px;
+}
+.scorecard:not(.has-photo){
+ background:linear-gradient(145deg,rgba(255,255,255,.63),rgba(225,247,255,.32) 50%,rgba(243,252,255,.54));
+}
+.scorecard.featured:not(.has-photo){
+ background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(224,248,255,.36) 52%,rgba(205,237,251,.50));
+}
+.scorecard.has-photo,body.custom-background .scorecard.has-photo{
+ background:#9DCEE4;
+ border:1px solid rgba(255,255,255,.89);
+ box-shadow:var(--glass-shadow),var(--glass-light);
+}
+.scorecard.has-photo::after{
+ background:linear-gradient(180deg,rgba(11,40,57,.53),rgba(8,35,51,.13) 32%,rgba(8,35,51,.36) 65%,rgba(8,35,51,.78)),
+ linear-gradient(140deg,rgba(255,255,255,.27),transparent 34%);
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.70),inset 0 -1px 2px rgba(255,255,255,.35);
+}
+.scorecard:not(.has-photo) .rank{font-weight:650;color:#315C75}
+.scorecard:not(.has-photo) .score{letter-spacing:-.055em}
+.button:not(.primary):not(.danger),.icon,.choice:not(.selected),.menu .button:not(.danger):not(.primary){
+ background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(218,244,255,.37));
+ border:1px solid rgba(255,255,255,.85);
+ box-shadow:0 5px 13px rgba(32,111,156,.10),inset 0 1px 2px rgba(255,255,255,.92),inset 0 -1px 3px rgba(54,146,191,.11);
+ -webkit-backdrop-filter:blur(13px) saturate(145%);
+ backdrop-filter:blur(13px) saturate(145%);
+}
+.icon{border-radius:19px}
+.button{border-radius:20px}
+.primary,.choice.selected,.menu .button.primary{
+ color:#fff;
+ background:linear-gradient(150deg,#36A8E0 0%,#087EBA 42%,#09628F 100%);
+ border:1px solid rgba(224,249,255,.84);
+ box-shadow:0 9px 22px rgba(12,103,154,.26),inset 0 2px 3px rgba(255,255,255,.49),inset 0 -2px 4px rgba(0,62,96,.18);
+}
+.danger,.menu .button.danger{
+ color:#93273E;
+ background:linear-gradient(145deg,rgba(255,249,250,.93),rgba(255,218,226,.74));
+ border:1px solid rgba(255,255,255,.92);
+ box-shadow:0 6px 14px rgba(143,42,75,.1),inset 0 1px 2px rgba(255,255,255,.92);
+}
+input,textarea,select{
+ background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(243,251,255,.76));
+ border:1px solid rgba(255,255,255,.88);
+ border-radius:15px;
+ box-shadow:inset 0 1px 3px rgba(41,112,150,.12);
+ color:var(--ink);
+}
+.entry.focus{background:rgba(251,254,255,.88);outline-color:#148EC9}
+.entry.auto{background:rgba(219,245,255,.76)}
+.pad button{
+ background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(226,248,255,.57));
+ border:1px solid rgba(255,255,255,.90);
+ box-shadow:0 3px 8px rgba(33,106,143,.08),inset 0 1px 2px rgba(255,255,255,.90);
+}
+.subtle,.chip{
+ background:rgba(240,251,255,.66);
+ border:1px solid rgba(255,255,255,.70);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.66);
+}
+dialog{
+ border:1px solid rgba(255,255,255,.96);
+ border-radius:30px;
+ background:linear-gradient(145deg,rgba(250,254,255,.94),rgba(226,246,255,.87));
+ box-shadow:0 24px 75px rgba(17,76,112,.26),inset 0 2px 2px rgba(255,255,255,.94);
+ -webkit-backdrop-filter:blur(25px) saturate(145%);
+ backdrop-filter:blur(25px) saturate(145%);
+}
+dialog::backdrop{background:rgba(13,60,87,.18);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.histrow,.archrow{border-radius:22px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .glass:not(.has-photo),body.custom-background .glass:not(.has-photo){background:rgba(242,252,255,.86)}
+ .button:not(.primary):not(.danger),.icon,.choice:not(.selected){background:rgba(242,252,255,.86)}
+}
+@media(prefers-reduced-transparency:reduce){
+ .glass:not(.has-photo),.button:not(.primary):not(.danger),.icon,.choice:not(.selected),dialog{background:#EFFAFF;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
